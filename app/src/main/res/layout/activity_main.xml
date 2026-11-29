@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="?attr/colorSurface"
     android:visibility="visible"
-    tools:context=".ui.MainActivity">
+    tools:context="com.biglucas.agena.ui.MainActivity">
 
     <LinearLayout
         android:layout_width="match_parent"

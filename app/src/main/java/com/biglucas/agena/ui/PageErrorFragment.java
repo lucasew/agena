@@ -10,7 +10,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 
-import com.biglucas.agena.R;
+import br.tec.lew.agena.R;
 import com.biglucas.agena.utils.DebugUIHelper;
 import com.biglucas.agena.utils.StacktraceDialogHandler;
 

@@ -5,15 +5,13 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 
-import androidx.appcompat.app.AppCompatActivity;
-
-import com.biglucas.agena.R;
+import br.tec.lew.agena.R;
 import com.biglucas.agena.utils.DatabaseController;
 import com.biglucas.agena.utils.StacktraceDialogHandler;
 
 import java.util.ArrayList;
 
-public class HistoricActivity extends AppCompatActivity {
+public class HistoricActivity extends AgenaActivity {
 
     private static final String TAG = HistoricActivity.class.getSimpleName();
 

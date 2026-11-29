@@ -1,7 +1,7 @@
 package com.biglucas.agena.ui;
 
 import android.content.Context;
-import com.biglucas.agena.R;
+import br.tec.lew.agena.R;
 import com.biglucas.agena.protocol.gemini.FailedGeminiRequestException;
 import java.net.SocketTimeoutException;
 import java.net.UnknownHostException;

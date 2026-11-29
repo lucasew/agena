@@ -9,7 +9,7 @@
     android:paddingLeft="8dp"
     android:paddingEnd="8dp"
     android:paddingRight="8dp"
-    tools:context=".ui.GeminiPageContentFragment">
+    tools:context="com.biglucas.agena.ui.GeminiPageContentFragment">
 
     <LinearLayout
         android:id="@+id/content_column"

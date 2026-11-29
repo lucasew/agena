@@ -49,7 +49,7 @@ jobs:
       uses: jdx/mise-action@236a21c3b91f5db6d4e174b348674a0f0caac06d # v5
 
     - name: Grant execute permissions
-      run: chmod +x gradlew make_release
+      run: chmod +x gradlew make_release scripts/android-release.sh scripts/test-android-signing.sh
 
     - name: Install dependencies
       run: mise run install
@@ -119,9 +119,17 @@ jobs:
           echo "RELEASE_VERSION=$(cat version.txt)" >> $GITHUB_ENV
         fi
 
-    # Build release APK (always, after potential version bump)
-    - name: Build release APK
-      run: mise run build:release -- --stacktrace
+    # Signing is done by the mise tasks. All four secrets sign the artifacts.
+    # None of them set: the tasks build an unsigned release and this job continues.
+    - name: Build release APK and AAB
+      env:
+        AGENA_KEYSTORE_BASE64: ${{ secrets.AGENA_KEYSTORE_BASE64 }}
+        AGENA_KEYSTORE_PASSWORD: ${{ secrets.AGENA_KEYSTORE_PASSWORD }}
+        AGENA_KEY_ALIAS: ${{ secrets.AGENA_KEY_ALIAS }}
+        AGENA_KEY_PASSWORD: ${{ secrets.AGENA_KEY_PASSWORD }}
+      run: |
+        mise run build:release -- --stacktrace
+        mise run build:bundle -- --stacktrace
 
     - name: Upload release APK artifact
       if: always()
@@ -129,6 +137,13 @@ jobs:
       with:
         name: release-apk
         path: app/build/outputs/apk/release/*.apk
+
+    - name: Upload release AAB artifact
+      if: always()
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      with:
+        name: release-aab
+        path: app/build/outputs/bundle/release/*.aab
 
     # Create GitHub release
     - name: Create release
@@ -147,11 +162,18 @@ jobs:
       if: env.RELEASE_VERSION != '' && github.event_name != 'pull_request'
       run: mise run build:debug -- --stacktrace
 
-    - name: Rebuild release APK for release
+    - name: Rebuild release APK and AAB for release
       if: env.RELEASE_VERSION != '' && github.event_name != 'pull_request'
-      run: mise run build:release -- --stacktrace
+      env:
+        AGENA_KEYSTORE_BASE64: ${{ secrets.AGENA_KEYSTORE_BASE64 }}
+        AGENA_KEYSTORE_PASSWORD: ${{ secrets.AGENA_KEYSTORE_PASSWORD }}
+        AGENA_KEY_ALIAS: ${{ secrets.AGENA_KEY_ALIAS }}
+        AGENA_KEY_PASSWORD: ${{ secrets.AGENA_KEY_PASSWORD }}
+      run: |
+        mise run build:release -- --stacktrace
+        mise run build:bundle -- --stacktrace
 
-    # Upload both APKs to GitHub release
+    # Upload debug APK plus the release APK and AAB to the GitHub release
     - name: Upload release artifacts
       if: env.RELEASE_VERSION != '' && github.event_name != 'pull_request'
       env:
@@ -160,3 +182,4 @@ jobs:
       run: |
         gh release upload "$TAG" app/build/outputs/apk/debug/*.apk --clobber
         gh release upload "$TAG" app/build/outputs/apk/release/*.apk --clobber
+        gh release upload "$TAG" app/build/outputs/bundle/release/*.aab --clobber

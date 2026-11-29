@@ -1,0 +1,15 @@
+AGENA is a Gemini browser for Android. It speaks the Gemini protocol and draws gemtext with native Android views, without a web engine.
+
+Open a gemini:// address, or type a host and AGENA adds the scheme. Pages are rendered as headings, lists, links, preformatted blocks, and text. Links are buttons. A link that is not a Gemini page is handed to another app.
+
+Status codes from the Gemini specification are handled in the app:
+
+- 10 and 11 ask for input (11 hides what you type)
+- redirects are followed, up to five
+- URLs longer than 1024 bytes are rejected
+- temporary and permanent failures, including not-found, are shown as errors
+- client-certificate statuses are reported; the app does not create client certificates
+
+A response that is not text/gemini, such as an image or another file, is downloaded and opened in another app. Pages you open are kept in a local history.
+
+TLS 1.2 or newer, with SNI, is provided by Conscrypt, so AGENA runs on devices without Google Play services. If the app hits an error it does not know how to handle, it can show the stack trace.

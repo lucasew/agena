@@ -7,8 +7,6 @@ import android.os.Bundle;
 import android.provider.OpenableColumns;
 import android.util.Log;
 
-import androidx.appcompat.app.AppCompatActivity;
-
 import com.biglucas.agena.utils.ErrorReporter;
 
 import java.io.BufferedReader;
@@ -16,9 +14,9 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
 
-import com.biglucas.agena.R;
+import br.tec.lew.agena.R;
 
-public class ContentActivity extends AppCompatActivity {
+public class ContentActivity extends AgenaActivity {
     private static final String TAG = "ContentActivity";
     private static final int MAX_LINES = 10000;
     private static final long MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024; // 10 MB

@@ -10,9 +10,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
-
-import com.biglucas.agena.R;
+import br.tec.lew.agena.R;
 import com.biglucas.agena.protocol.gemini.FailedGeminiRequestException;
 import com.biglucas.agena.protocol.gemini.GeminiSingleton;
 import com.biglucas.agena.utils.Invoker;
@@ -26,7 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public class PageActivity extends AppCompatActivity {
+public class PageActivity extends AgenaActivity {
     private static final String TAG = "PageActivity";
 
     private Uri url;

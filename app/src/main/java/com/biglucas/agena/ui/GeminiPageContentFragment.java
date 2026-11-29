@@ -17,7 +17,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 
-import com.biglucas.agena.R;
+import br.tec.lew.agena.R;
 import com.biglucas.agena.protocol.gemini.GeminiUriHelper;
 import com.biglucas.agena.protocol.gemini.GemtextParser;
 import com.biglucas.agena.utils.Invoker;
