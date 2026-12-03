@@ -36,7 +36,7 @@
     <string name="file_too_large_message">Filen får inte vara större än 10 MB</string>
     <string name="error_reading_file">Det gick inte att läsa filen</string>
     <string name="error_reading_file_message_size">Det gick inte att avgöra filstorleken.</string>
-    <string name="error_unsupported_scheme">URI-schemat stöds inte: %1$s</string>
+    <string name="error_unsupported_scheme">Adressen använder ett schema som inte stöds: %1$s</string>
     <string name="error_database_write">Det gick inte att skriva till historiken</string>
     <string name="storage_permission_granted">Lagringsbehörighet beviljad! Historiken finns kvar även efter att appen avinstallerats.</string>
     <string name="storage_permission_denied">Behörighet till lagring nekades. Historiken sparas i appens privata lagring.</string>
