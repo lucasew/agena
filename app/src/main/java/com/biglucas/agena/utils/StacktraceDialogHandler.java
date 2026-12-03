@@ -6,7 +6,7 @@ import android.content.Context;
 import android.view.View;
 import android.widget.Toast;
 
-import com.biglucas.agena.R;
+import br.tec.lew.agena.R;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.io.PrintWriter;

@@ -14,15 +14,14 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
-import com.biglucas.agena.R;
+import br.tec.lew.agena.R;
 import com.biglucas.agena.utils.ErrorReporter;
 import com.biglucas.agena.utils.Invoker;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends AgenaActivity {
     private static final String TAG = "MainActivity";
     private static final int STORAGE_PERMISSION_CODE = 100;
 

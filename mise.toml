@@ -27,7 +27,7 @@ run = "flock .gradle.lock ./gradlew --no-daemon lint"
 
 [tasks."lint:shell"]
 description = "Run ShellCheck"
-run = "shellcheck make_release"
+run = "shellcheck make_release scripts/android-release.sh scripts/test-android-signing.sh"
 
 [tasks."lint:markdown"]
 description = "Run Markdown Lint"
@@ -43,7 +43,7 @@ depends = ["lint:*"]
 
 [tasks."fmt:shell"]
 description = "Run shfmt"
-run = "shfmt -w make_release"
+run = "shfmt -w make_release scripts/android-release.sh scripts/test-android-signing.sh"
 
 [tasks."fmt:toml"]
 description = "Run Taplo Format"
@@ -69,6 +69,10 @@ depends = ["install:*"]
 description = "Run Android tests"
 run = "flock .gradle.lock ./gradlew --no-daemon test"
 
+[tasks."test:signing"]
+description = "Check release signing configuration without building"
+run = "bash scripts/test-android-signing.sh"
+
 [tasks.test]
 description = "Run tests"
 depends = ["test:*"]
@@ -78,8 +82,12 @@ description = "Build debug APK"
 run = "flock .gradle.lock ./gradlew --no-daemon assembleDebug"
 
 [tasks."build:release"]
-description = "Build release APK"
-run = "flock .gradle.lock ./gradlew --no-daemon assembleRelease"
+description = "Build the release APK. Signs it when the AGENA_* signing variables are set; otherwise builds unsigned."
+run = "bash scripts/android-release.sh apk"
+
+[tasks."build:bundle"]
+description = "Build the release AAB (bundleRelease). Signs it when the AGENA_* signing variables are set; otherwise builds unsigned."
+run = "bash scripts/android-release.sh bundle"
 
 [tasks.ci]
 description = "Run CI tasks (Lint, Test, Build)"

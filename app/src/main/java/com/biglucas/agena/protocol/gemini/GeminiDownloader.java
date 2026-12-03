@@ -13,7 +13,7 @@ import android.util.Log;
 import androidx.annotation.RequiresApi;
 import androidx.core.content.FileProvider;
 
-import com.biglucas.agena.R;
+import br.tec.lew.agena.R;
 import com.biglucas.agena.utils.PermissionAsker;
 
 import java.io.BufferedOutputStream;

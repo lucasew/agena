@@ -1,0 +1,1 @@
+Navegador Gemini que desenha gemtext com componentes nativos

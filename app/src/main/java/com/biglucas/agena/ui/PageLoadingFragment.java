@@ -7,7 +7,7 @@ import android.view.ViewGroup;
 
 import androidx.fragment.app.Fragment;
 
-import com.biglucas.agena.R;
+import br.tec.lew.agena.R;
 
 public class PageLoadingFragment extends Fragment {
 

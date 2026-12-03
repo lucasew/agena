@@ -2,24 +2,67 @@ plugins {
     id 'com.android.application'
 }
 
+def envOrEmpty = { String name ->
+    def value = System.getenv(name)
+    return value == null ? "" : value.trim()
+}
+
+// Names stay off the Android signing DSL (keyAlias/keyPassword) so Groovy does not shadow those methods.
+def signingStorePath = envOrEmpty("AGENA_KEYSTORE_FILE")
+def signingStorePassword = envOrEmpty("AGENA_KEYSTORE_PASSWORD")
+def signingKeyAlias = envOrEmpty("AGENA_KEY_ALIAS")
+def signingKeyPassword = envOrEmpty("AGENA_KEY_PASSWORD")
+def signingStoreBase64 = envOrEmpty("AGENA_KEYSTORE_BASE64")
+
+def hasKeystoreFile = !signingStorePath.isEmpty()
+def hasKeystorePassword = !signingStorePassword.isEmpty()
+def hasKeyAlias = !signingKeyAlias.isEmpty()
+def hasKeyPassword = !signingKeyPassword.isEmpty()
+def hasKeystoreBase64 = !signingStoreBase64.isEmpty()
+def signingComplete = hasKeystoreFile && hasKeystorePassword && hasKeyAlias && hasKeyPassword
+def signingRequested = hasKeystoreFile || hasKeystorePassword || hasKeyAlias || hasKeyPassword || hasKeystoreBase64
+
+if (signingComplete) {
+    logger.lifecycle("AGENA signing variables are set. Release artifacts will be signed.")
+} else if (!signingRequested) {
+    logger.lifecycle("AGENA signing variables are unset. Release artifacts will be unsigned.")
+}
+
 android {
-    namespace 'com.biglucas.agena'
+    // Same id on Play, F-Droid and GitHub. Java sources stay in com.biglucas.agena.
+    namespace 'br.tec.lew.agena'
     compileSdk 36
 
     defaultConfig {
-        applicationId "com.biglucas.agena"
+        applicationId "br.tec.lew.agena"
         minSdk 23
-        targetSdk 34
+        // API 35/36 enforce edge-to-edge. Insets are applied in AgenaActivity.
+        targetSdk 36
         versionCode 502
         versionName "0.5.2"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    if (signingComplete) {
+        signingConfigs {
+            release {
+                storeFile file(signingStorePath)
+                storePassword signingStorePassword
+                keyAlias signingKeyAlias
+                keyPassword signingKeyPassword
+                storeType "PKCS12"
+            }
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (signingComplete) {
+                signingConfig signingConfigs.release
+            }
         }
     }
     compileOptions {
@@ -29,6 +72,12 @@ android {
     }
     buildFeatures {
         viewBinding true
+    }
+    // Uncompressed JNI so AGP zip-aligns native libraries for 16 KB page devices.
+    packaging {
+        jniLibs {
+            useLegacyPackaging = false
+        }
     }
     lint {
         disable 'MissingTranslation'
@@ -49,4 +98,33 @@ dependencies {
     androidTestImplementation 'androidx.test.ext:junit:1.3.0'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.7.0'
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
+}
+
+if (signingRequested && !signingComplete) {
+    def missing = []
+    if (!hasKeystoreFile) {
+        missing << "AGENA_KEYSTORE_FILE"
+    }
+    if (!hasKeystorePassword) {
+        missing << "AGENA_KEYSTORE_PASSWORD"
+    }
+    if (!hasKeyAlias) {
+        missing << "AGENA_KEY_ALIAS"
+    }
+    if (!hasKeyPassword) {
+        missing << "AGENA_KEY_PASSWORD"
+    }
+    def hint = ""
+    if (hasKeystoreBase64 && !hasKeystoreFile) {
+        hint = " AGENA_KEYSTORE_BASE64 is set, but Gradle does not decode it. Run mise build:release or build:bundle, or set AGENA_KEYSTORE_FILE to a .p12 path."
+    }
+    throw new GradleException(
+            "Release signing is incomplete. Missing: ${missing.join(', ')}.${hint} " +
+                    "Set AGENA_KEYSTORE_FILE, AGENA_KEYSTORE_PASSWORD, AGENA_KEY_ALIAS and AGENA_KEY_PASSWORD, " +
+                    "or unset every AGENA_* signing variable to build an unsigned release."
+    )
+}
+
+if (signingComplete && !file(signingStorePath).isFile()) {
+    throw new GradleException("AGENA_KEYSTORE_FILE is not a file: ${signingStorePath}")
 }

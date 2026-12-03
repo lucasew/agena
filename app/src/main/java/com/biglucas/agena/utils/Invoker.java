@@ -5,7 +5,7 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
 
-import com.biglucas.agena.R;
+import br.tec.lew.agena.R;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 /**
