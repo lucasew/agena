@@ -1,3 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_description">Gemini-webbläsare</string>
+    <string name="start_navigating">Börja navigera</string>
+    <string name="warning_icon">En varningsikon som tydliggör att något oväntat har hänt</string>
+    <string name="more_information">Mer information</string>
+    <string name="copy_stacktrace">Kopiera</string>
+    <string name="stacktrace_copied">Stackspåret har kopierats till urklipp</string>
+    <string name="error_generic">Ospecificerat eller ohanterat fel</string>
+    <string name="error_unable_to_resolve_host">Värdnamnet kunde inte slås upp via DNS.</string>
+    <string name="error_connection_timeout">Anslutningen till servern tog för lång tid. Finns det verkligen en Gemini-server där?</string>
+    <string name="error_gemini_not_found">Innehållet hittades inte</string>
+    <string name="error_gemini_invalid_response">Servern returnerade ett ogiltigt svar</string>
+    <string name="error_gemini_unimplemented">Det här fallet i Gemini-protokollet hanteras inte än</string>
+    <string name="error_dont_know_how_to_handle_content_type">Det går inte att hantera det här innehållet</string>
+    <string name="error_gone">Innehållet finns inte längre</string>
+    <string name="error_temporary_failure">Tillfälligt serverfel. Försök igen senare.</string>
+    <string name="error_server_unavailable">Servern är inte tillgänglig. Försök igen senare.</string>
+    <string name="error_proxy_error">Proxyfel</string>
+    <string name="error_slow_down">Servern begränsar antalet förfrågningar. Vänta en stund.</string>
+    <string name="error_permanent_failure">Permanent fel</string>
+    <string name="error_proxy_request_refused">Proxyservern avvisade förfrågan</string>
+    <string name="error_bad_request">Felaktig förfrågan</string>
+    <string name="error_client_certificate_required">Klientcertifikat krävs</string>
+    <string name="error_certificate_not_authorized">Certifikatet saknar behörighet</string>
+    <string name="error_certificate_not_valid">Certifikatet är ogiltigt</string>
+    <string name="error_too_many_redirects">För många omdirigeringar (högst 5)</string>
+    <string name="error_invalid_uri">Ogiltig URI</string>
+    <string name="input_prompt_title">Inmatning krävs</string>
+    <string name="input_prompt_ok">Okej</string>
+    <string name="input_prompt_cancel">Avbryt</string>
+    <string name="explain_permission_storage">Jag behöver åtkomst till lagringsutrymmet för att spara filer som laddas ned från webbplatser, till exempel bilder.</string>
+    <string name="please_repeat_action">Behörighetsinställningen har ändrats. Försök igen.</string>
+    <string name="historic">Historik</string>
+    <string name="file_too_large">Filen är för stor</string>
+    <string name="file_too_large_message">Filen får inte vara större än 10 MB</string>
+    <string name="error_reading_file">Det gick inte att läsa filen</string>
+    <string name="error_reading_file_message_size">Det gick inte att avgöra filstorleken.</string>
+    <string name="error_unsupported_scheme">URI-schemat stöds inte: %1$s</string>
+    <string name="error_database_write">Det gick inte att skriva till historiken</string>
+    <string name="storage_permission_granted">Lagringsbehörighet beviljad! Historiken finns kvar även efter att appen avinstallerats.</string>
+    <string name="storage_permission_denied">Behörighet till lagring nekades. Historiken sparas i appens privata lagring.</string>
 </resources>
