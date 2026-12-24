@@ -92,7 +92,7 @@ jobs:
           app/build/test-results/
 
     - name: Test Report
-      uses: dorny/test-reporter@b082adf0eced0765477756c2a610396589b8c637 # v2
+      uses: dorny/test-reporter@14de1c42f731ff496d1e7aab59552145f4d84f13 # v3
       if: always()
       with:
         name: JUnit Test Results
