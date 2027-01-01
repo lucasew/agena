@@ -46,7 +46,7 @@ jobs:
         git config user.email "github-actions[bot]@users.noreply.github.com"
 
     - name: Setup mise
-      uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5
+      uses: jdx/mise-action@186c1e6956aee58542de6e7351b962c1cfdb5f59 # v5
 
     - name: Grant execute permissions
       run: chmod +x gradlew make_release
